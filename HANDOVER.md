@@ -10,7 +10,7 @@ ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Er
 | Path | What |
 |---|---|
 | `index.html` | The built game: one file, all art (base64 PNG) and the logo embedded. This is what Pages serves. |
-| `src/src_v011.html` | Source of the current version. Has the placeholders `__ART__`, `__ZORYA__`, `__GUARD__`. |
+| `src/src_v012.html` | Source of the current version. Has the placeholders `__ART__`, `__ZORYA__`, `__GUARD__`. |
 | `src/logo_z.txt`, `src/logo_g.txt` | Base64 of Eric's logo (ZORYA / Last Guardian). |
 | `art/r1`, `art/r2`, `art/r3` | Processed sprites from art rounds 1–3, at game pixel size (1 art pixel = 1 game pixel). |
 | `tools/build/mk_v0xx.py` | Patch scripts: each one reads the previous `src_`, applies exact-string replacements (asserted), writes the new `src_` and builds `zorya_v0xx.html`. |
@@ -62,17 +62,13 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 4. Readability: test against the real background in a mock before building.
 5. Pad animation frames to a stable size (bottom-aligned for winged creatures).
 
-## Where things stand (v011)
-- **Sector 1, the Sunset Sea, is in:**
-  - a code sky;
-  - a giant ringed planet drawn in code;
-  - moons, three cloud layers, seamless ranges, cliffs, a line-scrolled sea, the shore with spires, foreground silhouettes;
-  - the new brood (Wretch, Shroud, Maw, Brood Sac);
-  - lime bullets, splatter and stains.
+## Where things stand (v012)
+- **Sector 1, the Sunset Sea:** art as in v011. Sector card with the log line. Part A (90 s), checkpoint, part B (90 s), checkpoint, warning, boss.
+- The Brood Sac births 4 Wretches when killed (0.3 s grace before they can hit or be hit).
+- A bot clears it in about 3.3-3.5 min; a person will be slower on the boss. Not yet playtested by Eric.
+- `tools/build/mk_v012.py` and `tools/test/run_v012.py` use repo-relative paths. Older scripts still hold `/home/claude/...` paths.
 - **Next:**
-  1. the sector 1 boss: a cosmic horror redesign of the Husk (a new art card, attach the Wretch);
-  2. the Brood Sac releasing Wretches when it dies;
-  3. the sector structure: about 4 min, with a checkpoint at 90 s and one before the boss;
-  4. sector cards with the log lines (see the lore doc);
-  5. sectors 2–4 (Ember Rift, Glacier Moon, The Rift) for 1.0;
-  6. endless mode; arcade vs story modes.
+  1. the sector 1 boss: cosmic horror redesign of the Husk (art card "Boss v1" on the round 3 page), a longer fight (60-90 s);
+  2. tune difficulty from Eric's playtest;
+  3. sectors 2-4 (Ember Rift, Glacier Moon, The Rift) for 1.0;
+  4. endless mode; arcade vs story modes.
