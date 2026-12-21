@@ -10,7 +10,7 @@ A retro pixel-art side-scrolling space shooter for phones, played in landscape. 
 - **Desktop:** W/S or the arrow keys to move, Space to fire, P to pause.
 
 ## Status
-Prototype (v002): Sector 1, The Home Moon, with its boss. The art is a placeholder drawn in code.
+Prototype (v003): Sector 1, The Home Moon, with its boss. Four weapons (Pulse, Spread, Laser, Homing). The art is a placeholder drawn in code.
 
 The whole game is one `index.html`.
 
