@@ -1,0 +1,17 @@
+# ZORYA: Last Guardian
+
+A retro pixel-art side-scrolling space shooter for phones, played in landscape. It's an arcade shooter at heart, in the spirit of R-Type, Gradius and Thunder Force.
+
+**Play:** https://hazok666.github.io/zorya/
+
+## Controls
+- **Left thumb:** slide up or down to move the Halcyon. Let go and it springs back to the centre line.
+- **Right thumb:** tap to fire. Hold for rapid fire while the drone ATRA charges. Release when the bar is full to launch ATRA forward.
+- **Desktop:** W/S or the arrow keys to move, Space to fire, P to pause.
+
+## Status
+Prototype (v002): Sector 1, The Home Moon, with its boss. The art is a placeholder drawn in code.
+
+The whole game is one `index.html`.
+
+(C) 1987–2026 Falkfabrik
