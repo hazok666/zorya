@@ -8,6 +8,8 @@ def rep(a,b,cnt=1):
 a=s.index("// intro panel 1:");b=s.index("function startStory(){")
 s=s[:a]+(R/'tools/build/intro_moon.js').read_text()+(R/'tools/build/intro_scenes.js').read_text()+s[b:]
 rep("const GAME_VERSION='v025';","const GAME_VERSION='v026';")
+rep("THEY FORGOT WHY.","THEY FAILED.")
+rep("KILL EACH HERALD.","DESTROY ITS NIGHTMARES.")
 rep("if(M.page<STORY.length-1){M.page++;M.t=0;","if(M.page<STORY.length-1){M.page++;M.t=0;M.mt=0;")
 rep("if(M.t>STORY[M.page].length/30+(M.page?2.8:6))storyNext();","if(M.t>STORY[M.page].length/30+(M.page?4.4:6))storyNext();")
 a=s.index("  else if(i===1){drawWorld1(0);");b=s.index("  g.globalAlpha=1;}",a)
