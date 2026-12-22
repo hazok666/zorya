@@ -10,7 +10,7 @@ ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Er
 | Path | What |
 |---|---|
 | `index.html` | The built game: one file, all art (base64 PNG) and the logo embedded. This is what Pages serves. |
-| `src/src_v014.html` | Source of the current version. Has the placeholders `__ART__`, `__ZORYA__`, `__GUARD__`. |
+| `src/src_v015.html` | Source of the current version. Has the placeholders `__ART__`, `__ZORYA__`, `__GUARD__`. |
 | `src/logo_z.txt`, `src/logo_g.txt` | Base64 of Eric's logo (ZORYA / Last Guardian). |
 | `art/r1`, `art/r2`, `art/r3` | Processed sprites from art rounds 1–3, at game pixel size (1 art pixel = 1 game pixel). |
 | `tools/build/mk_v0xx.py` | Patch scripts: each one reads the previous `src_`, applies exact-string replacements (asserted), writes the new `src_` and builds `zorya_v0xx.html`. |
@@ -61,6 +61,10 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
    - Hand-pixel tiny things that turn to mush.
 4. Readability: test against the real background in a mock before building.
 5. Pad animation frames to a stable size (bottom-aligned for winged creatures).
+
+## v015
+- Effects are hi-res sprites generated in code (orbs, bolts, hit stars, round capsules); the square glow layer is gone. Homing shots and pickup are violet (lime belongs to the enemy).
+- Ground gap fixed: the shore is 48 px taller.
 
 ## v014
 - Straight layered exhaust flame drawn in code; teal/magenta dithered nebula; sparkle stars. Direction: SNES/Mega Drive colours at 720p.
