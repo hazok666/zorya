@@ -117,3 +117,6 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 
 ## v024 (2026-12-22)
 - Intro panel 1: red moon with a tentacled limb coiling round it (tools/build/intro_moon.js, drawn in code). The sleeper is never shown.
+
+## v025 (2026-12-22)
+- Animated intro panel 1 from Eric's art (art/intro, tools/art/r4_intro.py, tools/build/intro_moon.js): limbs bent along spines, drifting clouds, slow push.
