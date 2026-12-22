@@ -106,3 +106,8 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 - Part B after checkpoint 1: dive into the clouds, red lightning. Boss "THE GAZE" (name is a placeholder): six eyes, 24 HP each, hittable only while open.
 - Background pixel size 3 (rendered 427x240).
 - Test: `tools/test/run_v021.py <shot_dir>`. Not tested on a real phone.
+
+## v022 (2026-12-22)
+- Story intro (four panels, tap to advance, SKIP) after TAP TO START. `tools/build/intro_dev.js`.
+- Hidden level menu: five quick taps on the title logo. `const DEV=true` in intro_dev.js; set false for an iOS build. Dev runs skip the high-score table. "SECTOR 2 >" title button removed.
+- Sector 2 has its own stage track (`SONGS.stage2`); boss music is still shared.
