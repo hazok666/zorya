@@ -111,3 +111,6 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 - Story intro (four panels, tap to advance, SKIP) after TAP TO START. `tools/build/intro_dev.js`.
 - Hidden level menu: five quick taps on the title logo. `const DEV=true` in intro_dev.js; set false for an iOS build. Dev runs skip the high-score table. "SECTOR 2 >" title button removed.
 - Sector 2 has its own stage track (`SONGS.stage2`); boss music is still shared.
+
+## v023 (2026-12-22)
+- Health bar: each ship takes 3 hits (HIT_COST 34). Damage dealt and kills refill it (HEAL_* constants in tools/build/mk_v023.py).
