@@ -42,3 +42,22 @@ for n,first in (('eyes_a',0),('eyes_b',3)):
             o=sample(a,m,cx-w/2,cy-h/2,w,h,40)[:,::-1]
             save(o,f'eye{first+r}_{c}')
 print('eyes done')
+
+# fill pinholes: grey-keying punched small holes inside some sprites
+def _fill_holes():
+    import pathlib, numpy as np, cv2
+    from PIL import Image
+    for f in pathlib.Path(__file__).resolve().parents[2].joinpath('art/r5').glob('*.png'):
+        if f.name.startswith(('src_','range','ground','prop')): continue
+        a=np.array(Image.open(f).convert('RGBA'))
+        empty=np.pad((a[...,3]<128).astype(np.uint8),1,constant_values=1)
+        n,lab,st,_=cv2.connectedComponentsWithStats(empty,connectivity=4)
+        hole=np.isin(lab,[i for i in range(1,n) if i!=lab[0,0] and st[i,cv2.CC_STAT_AREA]<=6])[1:-1,1:-1]
+        if not hole.any(): continue
+        rgb=a[...,:3].copy(); solid=(~hole)&(a[...,3]>=128)
+        for y,x in zip(*np.nonzero(hole)):
+            win=(slice(max(0,y-1),y+2),slice(max(0,x-1),x+2))
+            px=rgb[win][solid[win]]
+            if len(px): a[y,x]=(*np.median(px,0).astype(np.uint8),255)
+        Image.fromarray(a).save(f)
+_fill_holes()
