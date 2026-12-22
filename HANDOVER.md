@@ -5,6 +5,11 @@ ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Er
 - **Live:** https://hazok666.github.io/zorya/ (GitHub Pages, branch `main`, root `index.html`).
 - **Decisions and history:** the Claude Project "Game Design From scratch". Read `ZORYA_story_lore.md`, `ZORYA_worlds.md`, `ZORYA_art_round3.md` and the latest `ZORYA_v0xx_notes.md` first.
 
+## v016 (2026-12-22): new boss from Eric's art
+- Sprites: `tools/art/boss_r4.py` -> `art/r4/` (body closed/open with baked wings cut off, two wing poses, limb). Build: `tools/build/mk_v016.py`; test: `tools/test/run_v016.py`.
+- Body and wings: 1 art px = 1 world unit, smoothed with scale2x. Limbs: 1 art px = 1 screen px.
+- Fight: core 220 HP, limbs 55, each chest opening soaks max 22. Bot: 31-87 s depending on weapon (never played by a human yet).
+
 ## Repo layout
 
 | Path | What |
