@@ -5,6 +5,11 @@ ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Er
 - **Live:** https://hazok666.github.io/zorya/ (GitHub Pages, branch `main`, root `index.html`).
 - **Decisions and history:** the Claude Project "Game Design From scratch". Read `ZORYA_story_lore.md`, `ZORYA_worlds.md`, `ZORYA_art_round3.md` and the latest `ZORYA_v0xx_notes.md` first.
 
+## v019 (2026-12-22): type hierarchy
+- Eric: keep Silkscreen (pixel look) for small levels; big headings in white bold Silkscreen; each sector name as art-directed 3D pixel lettering in the sector's colours.
+- `title3d(n)` + `SECTORS` in the game draws the name (Russo One face, extruded). Fonts are embedded (`art/fonts/`, with licences).
+- Build `tools/build/mk_v019.py`, test `tools/test/run_v019.py`.
+
 ## v018 (2026-12-22): boss fight reworked after Eric's playtest
 - Eric: level length good; boss too hard with single shot, too long, pattern predictable.
 - Boss: hover (stalks ship), then random ram (wind-up, dash to x=136), brood burst, or spit stream. No repeat twice. Chest never opens while ramming. Core HP 160.
