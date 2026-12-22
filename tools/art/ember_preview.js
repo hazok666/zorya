@@ -28,9 +28,9 @@ const SOCK=[[232,356],[425,272],[437,392],[613,368],[412,496],[642,500]],EYES=[1
 function draw(t){EMBER.back(g,t);sky();
   SHIP={x:150,y:shipY(t)};const list=[];
   if(!boss){
-    [[800,130,0],[940,310,1.9]].forEach(([x,y0,off])=>{const y=y0+Math.sin(t*2+off)*24,ph=phase(t,4.2,off),n=ph.fire?'watcher2':ph.warn?'watcher1':'watcher'+((t*5|0)%2);put(n,x,y);beams(list,n,x,y,1,ph);});
+    [[800,130,0],[940,310,1.9]].forEach(([x,y0,off])=>{const y=y0+Math.sin(t*2+off)*24,ph=phase(t,4.2,off),n=ph.fire?'watcher2':ph.warn?'watcher1':'watcher'+((t*5|0)%2);put(n,x-12,y-12);beams(list,n,x-12,y-12,1.5,ph);});
     {const x=1070,y=180+Math.sin(t*1.3)*30,ph=phase(t,5,2.7),n=ph.fire?'stalker2':ph.warn?'stalker1':'stalker0';put(n,x,y,2);beams(list,n,x,y,2,ph);}
-    {const x=1080,y=410+Math.sin(t)*36,ph=phase(t,6,4.4),n=ph.fire||ph.warn?'cluster1':'cluster0';put(n,x,y);beams(list,n,x,y,1,ph);}
+    {const x=1080,y=410+Math.sin(t)*36,ph=phase(t,6,4.4),n=ph.fire||ph.warn?'cluster1':'cluster0';put(n,x-20,y-30);beams(list,n,x-20,y-30,1.35,ph);}
   }else{
     const bx=870+Math.sin(t*0.6)*40,by=200+Math.sin(t*1.1)*60;put('body',bx,by);
     SOCK.forEach(([sx,sy],i)=>{const ph=phase(t,5.4,i*0.9),st=ph.fire?2:ph.warn?1:((t+i*1.7)%6<0.5?0:1),n='eye'+EYES[i]+'_'+st,im=A[n];
