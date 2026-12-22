@@ -14,7 +14,7 @@ C+=[("intro2_ship","4. Scene 2: Halcyon flies into the deep","Wide image, 16:9. 
  ("intro2_wrecks","5. Scene 2: the dead fleet","Wide image, 16:9. Attach halcyonv3.png, intro_moon.png.",
  STYLE+SAME+"Three wrecked sister ships of the one in halcyonv3.png, broken apart and drifting dead, at different sizes and angles, well separated from each other: torn hulls, snapped wings, no engine light, dark with a thin orange rim light."+KEY),
  ("intro3_gaze","6. Scene 3: the dream takes flesh","Wide image, 16:9. Attach gaze_design.png, intro_moon.png, intro_clouds_1.png.",
- STYLE+SAME+"The many-eyed creature from gaze_design.png, same design, repainted as a huge menacing shape seen in three-quarter view facing left and looming forward. All its eyes wide open with bright red glowing irises. Mostly in shadow, edges burning orange. Do not draw any laser beams."+KEY),
+ STYLE+SAME+"The many-eyed creature from gaze_design.png, same design, repainted as a huge menacing shape seen in three-quarter view facing left and looming forward. Fill every empty eye socket with a wide open eye with a bright red glowing iris. Mostly in shadow, edges burning orange. Do not draw any laser beams."+KEY),
  ("intro3_world","7. Scene 3: the burning world","Square image. Attach intro_moon.png.",
  STYLE+SAME+"A planet seen whole, a perfect circle, cracking apart and burning: glowing lava fissures, a few broken chunks and embers just off one side."+KEY),
  ("intro4_ship","8. Scene 4: Halcyon attacks","Wide image, 16:9. Attach halcyonv3.png, intro_moon.png. Make two, with different engine flames.",
