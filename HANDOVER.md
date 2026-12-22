@@ -1,5 +1,55 @@
 # ZORYA: handover
 
+ZORYA: Last Guardian is a retro 16-bit side-scrolling space shooter for phones in landscape. Eric Falk is the art director and player, not a coder. Claude builds. Eric generates art from prompt cards, playtests and directs.
+
+**Read this section first. Saved 2026-12-22 at 16:30. Game version v026.**
+
+## Where things stand
+- **Live:** https://hazok666.github.io/zorya/ (GitHub `hazok666/zorya`, public, branch `main`, root `index.html`). All work is committed and pushed.
+- **Sector 1, Sunset Sea:** complete. **Sector 2, Ember Rift:** complete (eye enemies, growing lasers, cloud dive, boss "THE GAZE", placeholder name, own music).
+- **v023:** health bar. Three hits per ship; hitting and killing refills it (HEAL_* constants in `tools/build/mk_v023.py`).
+- **v024-v026:** new animated intro, four painted scenes, approved script (see the story lore doc).
+- **Hidden level menu:** tap the logo 5 times fast. Web only: set `DEV=false` for an iOS build.
+- **Last check (v026):** the bot clears both sectors, checkpoints restart correctly, no page errors. The bot lost no lives, so it says nothing about difficulty.
+
+## Not yet tested or decided
+- Eric has not reported a playtest of the health bar, and Claude has not tested anything on a real phone.
+- Scene 4 ship came out red-orange, not white and gold. Claude suggested a new card "8b"; Eric has not answered.
+- Scene 3 creature (card 6) came back as three broken pieces; the game uses one head with the game's eyes. Eric has not commented.
+- Level count: Claude suggested 3 green cloud sea, 4 ice storm, 5 final boss. Eric has not answered. Keeping four levels is the alternative.
+
+## Ideas Eric has given for later (details in the story lore doc)
+- Final boss: gigantic, three parts, never fully seen; maybe something blotting out a blood moon.
+- Ice level with a see-through hail/ice storm texture in front, for atmosphere only.
+- Cloud sea with a low moon, remade in greens (his screenshot is inspiration only).
+
+## Next step
+Ask Eric how the first two sectors and the intro felt on his phone. Then start Sector 3.
+
+## How to build the next version
+- Copy the latest `tools/build/mk_v0NN.py`. It patches `src/src_v026.html` (source, with `__ART__`, `__ZORYA__`, `__GUARD__`), takes ART from the current `index.html` and writes `index.html`.
+- Intro code: `tools/build/intro_moon.js` (scene 1), `intro_scenes.js` (scenes 2-4). `mk_v026.py` inserts both; to change them, patch the block in the latest `src_`.
+- Art cutting: `tools/art/r5_ember.py` (Ember), `r4_intro.py` and `r4_scenes.py` (intro, green key). Sources are in `art/`.
+- Checks: `node --check` on the longest script, `python3 tools/test/run_v021.py <shot_dir> [runs]`, `tools/test/record_intro.py` for the intro video frames. Test hook: `window.__zor`.
+
+## Artifacts (all private)
+- "ZORYA sector 1 prototype" (the game): 331abd4b-596c-43b5-b894-1ca84100e457
+- "ZORYA art round 4" (intro cards): 7be348a1-8a09-4e9d-9bc3-3a114b7ebdc8
+- "ZORYA art round 3": 32018c41-d649-4bdd-8baf-c2852de9ef6c
+- "ZORYA Ember Rift sky" (preview): a5a52b3b-169c-40f0-a0b0-6f8821181c21
+
+## Working rules from Eric
+- Art pages keep the round 3 layout exactly. Never edit an existing prompt card; add a new one.
+- When he asks for "a little" change, change a little.
+- Lasers always start in the middle of the iris and grow out as a warning, never dotted lines.
+- Never attach moodboard, stock or screenshot references to generations. No IP look-alikes (no Beholder, no Eye of Cthulhu, no R2-D2 or X-wing, no Cthulhu or Necronomicon names).
+- His moodboard folder on his computer is read-only.
+
+---
+
+# Older notes (history; the section above wins where they differ)
+
+
 ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Eric Falk is the art director and player, not a coder. Claude builds.
 
 - **Live:** https://hazok666.github.io/zorya/ (GitHub Pages, branch `main`, root `index.html`).
