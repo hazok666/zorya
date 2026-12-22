@@ -121,3 +121,6 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 ## v025 (2026-12-22)
 - Animated intro panel 1 from Eric's art (art/intro, tools/art/r4_intro.py, tools/build/intro_moon.js): limbs bent along spines, drifting clouds, slow push.
 - Same day: removed the second limb (Eric: one limb is more mysterious).
+
+## v026 (2026-12-22)
+- Intro panels 2-4 rebuilt in the painted look (tools/build/intro_scenes.js, tools/art/r4_scenes.py). Panel 3 uses one head from the card 6 art with the game eyes.
