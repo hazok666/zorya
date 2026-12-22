@@ -98,3 +98,11 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 - **Brood:** about 25 % bigger, built by `mk_v013.py` from the full-size rebuilds in `art/r3`.
 - Level, checkpoints and sector card as in v012. Test: `tools/test/run_v013.py`.
 - **Next:** 1. Eric generates "Wretch v2 (720p)"; judge it on the phone, then redraw the brood, ship, shore and boss at 720p (skip the Boss v1 cards). 2. Tune difficulty from playtest. 3. Sectors 2-4, endless mode.
+
+## v021 (2026-12-22): Sector 2, Ember Rift
+- Code: `tools/build/sector2.js`, injected by `tools/build/mk_v021.py`; sky from `tools/art/ember_sky.js`; iris points `art/r5/iris.json`.
+- Plays after sector 1 (ship, weapon, score carry over). "SECTOR 2 >" on the title starts it directly.
+- Enemies: Watcher, Stalker (armoured while shut), Cluster (splits into small eyes), lasers only (1.3 s growing warning, 0.7 s fire, from the iris).
+- Part B after checkpoint 1: dive into the clouds, red lightning. Boss "THE GAZE" (name is a placeholder): six eyes, 24 HP each, hittable only while open.
+- Background pixel size 3 (rendered 427x240).
+- Test: `tools/test/run_v021.py <shot_dir>`. Not tested on a real phone.
