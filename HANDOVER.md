@@ -10,7 +10,7 @@ ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Er
 | Path | What |
 |---|---|
 | `index.html` | The built game: one file, all art (base64 PNG) and the logo embedded. This is what Pages serves. |
-| `src/src_v012.html` | Source of the current version. Has the placeholders `__ART__`, `__ZORYA__`, `__GUARD__`. |
+| `src/src_v013.html` | Source of the current version. Has the placeholders `__ART__`, `__ZORYA__`, `__GUARD__`. |
 | `src/logo_z.txt`, `src/logo_g.txt` | Base64 of Eric's logo (ZORYA / Last Guardian). |
 | `art/r1`, `art/r2`, `art/r3` | Processed sprites from art rounds 1–3, at game pixel size (1 art pixel = 1 game pixel). |
 | `tools/build/mk_v0xx.py` | Patch scripts: each one reads the previous `src_`, applies exact-string replacements (asserted), writes the new `src_` and builds `zorya_v0xx.html`. |
@@ -62,13 +62,9 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 4. Readability: test against the real background in a mock before building.
 5. Pad animation frames to a stable size (bottom-aligned for winged creatures).
 
-## Where things stand (v012)
-- **Sector 1, the Sunset Sea:** art as in v011. Sector card with the log line. Part A (90 s), checkpoint, part B (90 s), checkpoint, warning, boss.
-- The Brood Sac births 4 Wretches when killed (0.3 s grace before they can hit or be hit).
-- A bot clears it in about 3.3-3.5 min; a person will be slower on the boss. Not yet playtested by Eric.
-- `tools/build/mk_v012.py` and `tools/test/run_v012.py` use repo-relative paths. Older scripts still hold `/home/claude/...` paths.
-- **Next:**
-  1. the sector 1 boss: cosmic horror redesign of the Husk (art card "Boss v1" on the round 3 page), a longer fight (60-90 s);
-  2. tune difficulty from Eric's playtest;
-  3. sectors 2-4 (Ember Rift, Glacier Moon, The Rift) for 1.0;
-  4. endless mode; arcade vs story modes.
+## Where things stand (v013)
+- **720p:** the buffer is 1280×720 (`RS=2`). World coordinates are still 640×360; hi-res images (`hr` flag, keys `h[wsmk]N`) draw at half size, so 1 art pixel = 1 screen pixel. This replaces the one-pixel-size rule above.
+- **Sky:** morphing WebGL nebula, hi-res stars, darkened upper sky, smaller planet, wreck, asteroid belt, floating rocks, foreground dust.
+- **Brood:** about 25 % bigger, built by `mk_v013.py` from the full-size rebuilds in `art/r3`.
+- Level, checkpoints and sector card as in v012. Test: `tools/test/run_v013.py`.
+- **Next:** 1. Eric generates "Wretch v2 (720p)"; judge it on the phone, then redraw the brood, ship, shore and boss at 720p (skip the Boss v1 cards). 2. Tune difficulty from playtest. 3. Sectors 2-4, endless mode.
