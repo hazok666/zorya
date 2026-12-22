@@ -531,7 +531,7 @@ const stickX=()=>IN.sid!==null?IN.dx:(IN.kR?1:0)-(IN.kL?1:0);
 const DEV=true;
 const STORY=['BEFORE THE STARS, SOMETHING SLEPT BETWEEN THEM.','THE ZORYA WERE SET TO WATCH IT. THEY FORGOT WHY.',
   'NOW IT DREAMS. ITS DREAMS TAKE FLESH, AND BURN WORLDS.','YOU FLY HALCYON, THE LAST SHIP. KILL EACH HERALD. DO NOT LET IT WAKE.'];
-// intro panel 1: a blood moon, two cloud banks and two limbs (Eric's art), animated. The sleeper is never shown.
+// intro panel 1: a blood moon, two cloud banks and one limb (Eric's art), animated. The sleeper is never shown.
 const MCX=318,MCY=124;
 let MOON=null;
 function moonBake(){
@@ -546,11 +546,10 @@ function moonBake(){
   const src=im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
     return {w:im.width,h:im.height,p:new Uint32Array(x.getImageData(0,0,im.width,im.height).data.buffer)};};
   const layer=()=>{const c=mk(),x=c.getContext('2d'),data=x.createImageData(640,360);return {c,x,data,p:new Uint32Array(data.data.buffer)};};
-  MOON={sky,stars,a:src(IM.in_limbA),b:src(IM.in_limbB),back:layer(),front:layer(),other:layer()};
+  MOON={sky,stars,a:src(IM.in_limbA),back:layer(),front:layer()};
 }
 // spine points: x, y, z (z<0 = behind the moon)
 const LIMB_A=[[724,292,1],[590,246,1],[480,214,1],[392,170,1],[300,138,1],[224,108,1],[206,62,-1],[252,30,-1],[340,22,-1],[414,52,1],[428,104,1],[392,128,1]];
-const LIMB_B=[[-90,330,1],[30,290,1],[118,226,1],[170,160,1],[176,92,1],[214,52,1],[262,58,1],[268,92,1]];
 const curve=(P,u)=>{const n=P.length-1,i=Math.min(n-1,(u*n)|0),t=u*n-i,a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(n,i+2)];
   return [0,1,2].map(k=>0.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t));};
 // bend the straight painting along a spine, pixel by pixel; grow = how far the tip has reached
@@ -570,17 +569,16 @@ function bend(S,path,grow,time,amp,back,front){
 function drawMoon(time){
   if(!MOON)moonBake();
   const t=Math.min(time,14),k=1-Math.pow(1-Math.min(1,t/6.5),2);
-  for(const l of [MOON.back,MOON.front,MOON.other])l.p.fill(0);
+  for(const l of [MOON.back,MOON.front])l.p.fill(0);
   bend(MOON.a,LIMB_A,0.5+0.5*k,time,9,MOON.back,MOON.front);
-  bend(MOON.b,LIMB_B,0.45+0.55*k,time+2.1,16,MOON.other,MOON.other);
-  for(const l of [MOON.back,MOON.front,MOON.other])l.x.putImageData(l.data,0,0);
+  for(const l of [MOON.back,MOON.front])l.x.putImageData(l.data,0,0);
   const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
   g.drawImage(MOON.sky,0,0);
   for(const [x,y,ph,sz] of MOON.stars){const a=0.35+0.4*Math.sin(time*2+ph);if(a<=0.05)continue;g.fillStyle='rgba(214,220,255,'+a.toFixed(2)+')';g.fillRect(x,y,sz,sz);}
   const z=1+t*0.008,zoom=(f)=>{g.save();g.translate(MCX,MCY);g.scale(f,f);g.translate(-MCX,-MCY);f=null;};
   const d=(c,f,x,y)=>{zoom(f);g.drawImage(c,x||0,y||0);g.restore();};
   const M2=IM.in_moon;
-  d(MOON.other.c,1+t*0.004);d(MOON.back.c,z);d(M2,z,MCX-M2.width/2,MCY-M2.height/2);
+  d(MOON.back.c,z);d(M2,z,MCX-M2.width/2,MCY-M2.height/2);
   const far=IM.in_cloudB,near=IM.in_cloudA;
   g.globalAlpha*=0.82;g.drawImage(far,-40-t*5,322-far.height*0.62);g.globalAlpha/=0.82;
   d(MOON.front.c,z);

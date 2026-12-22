@@ -12,7 +12,8 @@ rep("if(M.t>STORY[M.page].length/30+2.8)storyNext();","if(M.t>STORY[M.page].leng
 (R/'src/src_v025.html').write_text(s)
 html=(R/'index.html').read_text()
 art=json.loads(re.search(r'const ART=(\{.*?\});',html,re.S).group(1))
-for key,f in [('in_moon','moon'),('in_cloudA','clouds_1'),('in_cloudB','clouds_2'),('in_limbA','limb_2'),('in_limbB','limb_1')]:
+for key,f in [('in_moon','moon'),('in_cloudA','clouds_1'),('in_cloudB','clouds_2'),('in_limbA','limb_2')]:
     art[key]='data:image/png;base64,'+base64.b64encode((R/f'art/intro/{f}.png').read_bytes()).decode()
+art.pop('in_limbB',None)
 out=s.replace('__ART__',json.dumps(art,separators=(',',':'))).replace('__ZORYA__',(R/'src/logo_z.txt').read_text()).replace('__GUARD__',(R/'src/logo_g.txt').read_text())
 (R/'index.html').write_text(out);print('ok',len(out))
