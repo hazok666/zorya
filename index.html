@@ -47,7 +47,7 @@ canvas{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;t
 <script>
 {
 'use strict';
-const GAME_VERSION='v013';
+const GAME_VERSION='v014';
 // ================= setup =================
 const SW=960,SH=540,W=640,H=360,TOP=24,BOT=350,HOME=187,GY=283;
 const cv=document.getElementById('c'),sx=cv.getContext('2d');sx.imageSmoothingEnabled=false;
@@ -331,6 +331,7 @@ const NB2=(()=>{const c=document.createElement('canvas');c.width=640;c.height=36
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o;};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
   gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform float t,sc;
+float b2(vec2 a){a=floor(a);return fract(a.x*.5+a.y*a.y*.75);}float b4(vec2 a){return b2(a*.5)*.25+b2(a);}
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.52;}return v;}
@@ -342,15 +343,15 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/640.,1.-gl_FragCoord.y/360.);vec2 p=vec2
   vec2 c=vec2(1.12-sc*.35,.36);vec2 d=p+w*.34+w2*.10-c;d.x*=.92;float r=length(d),R=.29+.012*sin(t*.35);
   float fil=pow(clamp(1.-abs(fbm(q*7.+w*3.+w2*2.)-.5)*3.2,0.,1.),3.);
   float rim=exp(-pow((r-R)/.032,2.))+.45*exp(-pow((r-R+.04)/.07,2.));float body=smoothstep(R+.02,0.,r)*.35+smoothstep(R+.01,R-.1,r)*.3;
-  float side=smoothstep(-.22,.24,d.x+w.y*.25);vec3 tint=mix(vec3(.22,.60,.96),vec3(.92,.14,.34),side);
+  float side=smoothstep(-.22,.24,d.x+w.y*.25);vec3 tint=mix(vec3(.06,.80,.74),vec3(.90,.10,.60),side);
   float ring=clamp(rim*(.35+.9*fil),0.,1.),inner=clamp(body*fil*1.1,0.,1.);
-  float m=clamp(ring+inner,0.,1.);col=tint*m+vec3(.98,.74,.92)*clamp(rim*fil*.55,0.,.6);a=m*.88;
+  float m=clamp(ring+inner,0.,1.);col=tint*m+vec3(.78,.96,.98)*clamp(rim*fil*.55,0.,.6);a=m*.88;
   // loose gas around it
   float g1=smoothstep(.48,.82,fbm(q*1.6+w*1.4)),g2=smoothstep(.50,.84,fbm(q*1.9+w2*1.8+vec2(3.,7.)));
   float s1=g1*(.35+.65*fil)*.55,s2=g2*(.35+.65*fil)*.55;
-  col=col*(1.)+vec3(.16,.34,.66)*s1*(1.-a)+vec3(.56,.10,.30)*s2*(1.-a);a=clamp(a+(s1+s2)*(1.-a)*.8,0.,.92);
+  col=col*(1.)+vec3(.02,.40,.48)*s1*(1.-a)+vec3(.46,.06,.46)*s2*(1.-a);a=clamp(a+(s1+s2)*(1.-a)*.8,0.,.92);
   float fade=smoothstep(.80,.50,uv.y);col*=fade;a*=fade;
-  col+=(h(gl_FragCoord.xy)-.5)/128.;gl_FragColor=vec4(min(col,vec3(a)),a);}`));
+  float dz=b4(gl_FragCoord.xy)-.47;col=floor(col*7.+dz+.5)/7.;a=floor(a*7.+dz+.5)/7.;gl_FragColor=vec4(min(col,vec3(a)),a);}`));
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
   const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
@@ -360,7 +361,8 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/640.,1.-gl_FragCoord.y/360.);vec2 p=vec2
   return{c:c2,update(t,sc){if(Math.abs(t-last)<0.05)return;last=t;gl.viewport(0,0,640,360);gl.uniform1f(ut,t);gl.uniform1f(us,sc);gl.drawArrays(gl.TRIANGLES,0,3);q2.clearRect(0,0,640,360);q2.drawImage(c,0,0);}};})();
 // ---- hi-res star field, drawn once ----
 const STARC=(()=>{const c=document.createElement('canvas');c.width=1280;c.height=520;const q=c.getContext('2d');
-  for(let i=0;i<2600;i++){const y=Math.random()*520,a=(0.2+Math.random()*Math.random()*0.8)*(1-y/560);q.fillStyle=['rgba(225,232,255,','rgba(255,225,235,','rgba(190,220,255,'][i%3]+a+')';const s=i<50?2:1;q.fillRect((Math.random()*1280)|0,y|0,s,s);}return c;})();
+  for(let i=0;i<2600;i++){const y=Math.random()*520,a=(0.2+Math.random()*Math.random()*0.8)*(1-y/560);q.fillStyle=['rgba(225,232,255,','rgba(255,225,235,','rgba(190,220,255,'][i%3]+a+')';const s=i<50?2:1;q.fillRect((Math.random()*1280)|0,y|0,s,s);}
+  for(let i=0;i<14;i++){const x=(Math.random()*1280)|0,y=(Math.random()*330)|0,r=i<4?12:6;q.fillStyle=['#aef6f2','#ffc2ee','#ffffff'][i%3];q.fillRect(x-r,y,r*2+2,2);q.fillRect(x,y-r,2,r*2+2);q.fillRect(x-2,y-2,6,6);}return c;})();
 // ---- rocks: shaded at full screen resolution, lit warm from the sunset below ----
 function mkRock(r,seed,haze,crystal){const S0=Math.ceil(r*2.8),c=document.createElement('canvas');c.width=c.height=S0;const q=c.getContext('2d'),im=q.createImageData(S0,S0),d=im.data;
   let k=seed*7919+17;const R=()=>(k=(k*48271)%2147483647)/2147483647;
@@ -395,8 +397,8 @@ function drawWorld1(cam){
   {const gr=g.createLinearGradient(0,0,0,HZ);gr.addColorStop(0,'rgba(6,8,24,0.78)');gr.addColorStop(0.55,'rgba(9,8,30,0.6)');gr.addColorStop(1,'rgba(10,8,30,0)');g.fillStyle=gr;g.fillRect(-8,-8,W+16,HZ+8);}
   g.imageSmoothingEnabled=true;
   g.drawImage(STARC,0,-cam*0.02,640,260);
-  if(NB2){NB2.update(M.t,BGX*0.00012);g.drawImage(NB2.c,0,-cam*0.025,W,H);}
   g.imageSmoothingEnabled=false;
+  if(NB2){NB2.update(M.t,BGX*0.00012);g.drawImage(NB2.c,0,Math.round(-cam*0.025),W,H);}
   for(const st of SKST){const w=0.5+0.5*Math.sin(M.t*st.f*2+st.p);g.globalAlpha=st.pk*(0.35+0.65*w*w)*(1-st.y/260);g.fillStyle='#e8e4ff';g.fillRect(st.x|0,(st.y-cam*0.02)|0,1,1);}g.globalAlpha=1;
   satT+=DT;if(satT>2){satT=0;satRot+=0.012;satRender(satRot);}
   // the ringed planet sits further off now: smaller and quieter
@@ -853,7 +855,10 @@ function drawPlay(){
     g.fillRect(x0-2,(sh.y-bw/2-2)|0,4,bw+4);if(S.beamEnd<W)g.fillRect((S.beamEnd-2)|0,(sh.y-bw)|0,3,bw*2);}
   // ship
   if(!(sh.inv>0&&((M.t*14)|0)%2)){
-    const f=((M.t*30)|0)%2,b=Math.round(sh.bank*1.6),ex=sh.x-27;g.fillStyle='#ffd25a';g.fillRect((ex-3-f*2)|0,(sh.y+1+b)|0,4+f*2,3);g.fillStyle='#ff8a2a';g.fillRect((ex-6-f*3)|0,(sh.y+2+b)|0,3,1);
+    const b=Math.round(sh.bank*1.6),ex=sh.x-27,fy=sh.y+2+b,fl=((M.t*30)|0)%3,push=1+Math.max(0,sh.x-HOMEX)/FWDX*0.7;
+    // [length, half height, colour, alpha]: widest and faintest first
+    for(const[L,hh,c,al]of[[58,2.5,'#c2287a',0.45],[44,2,'#ff5a1f',0.8],[31,1.5,'#ff9a2a',1],[20,1,'#ffd95a',1],[10,0.5,'#fffbe0',1]]){
+      const len=Math.round((L+fl*L*0.08)*push);g.globalAlpha=al;g.fillStyle=c;g.fillRect(ex-len*0.55,fy-hh,len*0.55,hh*2);g.fillRect(ex-len*0.8,fy-hh*0.55,len*0.25,hh*1.1);g.fillRect(ex-len,fy-0.5,len*0.2,1);}g.globalAlpha=1;
     // banking done in code: nudge the sprite and shear 1 px so it tilts into the move
     if(A.ship.width){const w=A.ship.width,h=A.ship.height,x0=(sh.x-w/2)|0,y0=(sh.y-h/2+b)|0;
       if(Math.abs(sh.bank)<0.3)g.drawImage(A.ship,x0,y0);else{const sgn=sh.bank>0?1:-1;g.drawImage(A.ship,0,0,w/2|0,h,x0,y0+sgn,w/2|0,h);g.drawImage(A.ship,w/2|0,0,w-(w/2|0),h,x0+(w/2|0),y0,w-(w/2|0),h);}}}
