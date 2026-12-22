@@ -114,3 +114,6 @@ The scripts still hold absolute paths from the original cloud workspace (`/home/
 
 ## v023 (2026-12-22)
 - Health bar: each ship takes 3 hits (HIT_COST 34). Damage dealt and kills refill it (HEAL_* constants in tools/build/mk_v023.py).
+
+## v024 (2026-12-22)
+- Intro panel 1: red moon with a tentacled limb coiling round it (tools/build/intro_moon.js, drawn in code). The sleeper is never shown.
