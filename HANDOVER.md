@@ -5,6 +5,12 @@ ZORYA is a retro 16-bit side-scrolling space shooter for phones in landscape. Er
 - **Live:** https://hazok666.github.io/zorya/ (GitHub Pages, branch `main`, root `index.html`).
 - **Decisions and history:** the Claude Project "Game Design From scratch". Read `ZORYA_story_lore.md`, `ZORYA_worlds.md`, `ZORYA_art_round3.md` and the latest `ZORYA_v0xx_notes.md` first.
 
+## v018 (2026-12-22): boss fight reworked after Eric's playtest
+- Eric: level length good; boss too hard with single shot, too long, pattern predictable.
+- Boss: hover (stalks ship), then random ram (wind-up, dash to x=136), brood burst, or spit stream. No repeat twice. Chest never opens while ramming. Core HP 160.
+- Weapon capsules during the fight (every 7 s, plus one per broken limb). Weapon level never below 2 against the boss.
+- Build `tools/build/mk_v018.py`, test `tools/test/run_v018.py`.
+
 ## v017 (2026-12-22): new Halcyon, no robot, painted asteroids
 - ATRA is the ship's computer: voice only, no body (Eric's decision). Full charge now fires a heavy blast from the gun (pierces enemies, clears bullets in its path).
 - Shots and laser leave the visible gun (ship.x+38, ship.y+7). Flames and blast are pixel sprites.
